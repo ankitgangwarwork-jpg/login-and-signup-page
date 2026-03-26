@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+      <button class="tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      <div class="tab-slider" id="tabSlider"></div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-box active" id="loginForm">
+      <h2 class="form-title">Welcome!! <span>👋</span></h2>
+      <p class="form-sub">login to your account</p>
+
+      <form action="login.php" method="POST" onsubmit="return validateLogin()">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" id="loginEmail" placeholder="Email" required />
+          <span class="input-icon">✉️</span>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" id="loginPassword" placeholder="Password" required />
+          <span class="input-icon toggle-pass" onclick="togglePass('loginPassword', this)">👁️</span>
+        </div>
+
+        <div class="form-options">
+          <label class="remember"><input type="checkbox" name="remember" /> Remember me</label>
+          <a href="forgot.php" class="forgot">Forgot Password</a>
+        </div>
+
+        <div class="msg" id="loginMsg"></div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="form-box" id="signupForm">
+      <h2 class="form-title">Create Your Account <span>🚀</span></h2>
+      <p class="form-sub">Sign up now — it's completely free!</p>
+
+      <form action="signup.php" method="POST" onsubmit="return validateSignup()">
+        <div class="input-group">
+          <label>Enter Your Name</label>
+          <input type="text" name="name" id="signupName" placeholder="Full Name" required />
+          <span class="input-icon">👤</span>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" id="signupEmail" placeholder="Email" required />
+          <span class="input-icon">✉️</span>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" id="signupPassword" placeholder="Password" required />
+          <span class="input-icon toggle-pass" onclick="togglePass('signupPassword', this)">👁️</span>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <small class="strength-label" id="strengthLabel"></small>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" name="confirm_password" id="confirmPassword" placeholder="Confirm Password" required />
+          <span class="input-icon">🔒</span>
+        </div>
+
+        <div class="msg" id="signupMsg"></div>
+
+        <button type="submit" class="btn">Create Account</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
